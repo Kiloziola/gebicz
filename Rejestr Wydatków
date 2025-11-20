@@ -1,0 +1,110 @@
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.io.*; // FileReader, FileWriter,
+import java.time.*; // LocalDateTime
+import java.time.format.DateTimeFormatter; // formatowanie daty i
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            System.out.println("MENU");
+            System.out.println("1. Dodaj nowy wydatek");
+            System.out.println("2. Pokaż historię wydatków");
+            System.out.println("3. Oblicz sumę wydatków");
+            System.out.println("4. Wyjdź");
+
+            System.out.println("Wybierz :");
+            int wybor = sc.nextInt();
+            sc.nextLine();
+            switch (wybor) {
+                case 1:
+                    System.out.println("Podaj nazwe/opis wydatku: ");
+                    String nazwa = sc.nextLine();
+                    System.out.println("Podaj Kategorie wydatku: ");
+                    String kategoria = sc.nextLine();
+                    System.out.println("Podaj kwote: ");
+                    Double kwota = sc.nextDouble();
+                    if (kwota <= 0) {
+                        System.out.println("Kwota musi być większa od 0");
+                    } else {
+                        LocalDateTime dataCzas = LocalDateTime.now();
+                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/mm/dd HH:mm");
+                        String dataZapisu = dataCzas.format(formatter);
+
+                        try (FileWriter writer = new FileWriter("wydatki.txt", true)) {
+                            String linia = "[ " + dataZapisu + " ] - Kategoria: " + kategoria + " - Kwota: " + kwota + " - Opis: " + nazwa + "\n";
+                            writer.write(linia);
+                            System.out.println("Wydatek zapisany.");
+                        } catch (IOException e) {
+                            System.out.println("Błąd zapisu: " + e.getMessage());
+                        }
+                    }
+                    break;
+                case 2:
+                    System.out.println("\n Historia Wydadków: \n");
+
+                    try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader("wydatki.txt"))) {
+                        String linia;
+                        while ((linia = reader.readLine()) != null) {
+                            System.out.println(linia);
+                        }
+                    } catch (IOException e) {
+                        System.out.println("Błąd odczytu: " + e.getMessage());
+                    }
+                    break;
+                case 3:
+                    System.out.println("\nSuma Wydatki\n");
+
+                    double suma = 0;
+
+                    try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader("wydatki.txt"))) {
+                        String linia;
+
+                        while ((linia = reader.readLine()) != null) {
+
+                            if (linia.contains("Kwota:")) {
+
+                                Scanner s = new Scanner(linia);
+
+                                try {
+                                    while (true) {
+                                        String slowo = s.next();
+
+                                        if (slowo.contains("Kwota:")) {
+                                            String kwotaString = s.next();
+                                            double kwotaZPliku = Double.parseDouble(kwotaString);
+                                            suma += kwotaZPliku;
+                                            System.out.println("Kwota: " + kwotaString);
+                                        }
+                                    }
+                                } catch (java.util.NoSuchElementException e) {
+                                }
+                            }
+                        }
+                        System.out.println("Łączna suma wydatków: " + suma);
+
+                    } catch (IOException e) {
+                        System.out.println("Błąd odczytu: " + e.getMessage());
+                    } finally {
+                        System.out.println("Operacja zakończona pomyślnie.");
+                    }
+                    break;
+                case 4:
+
+                    System.out.println("\nKoniec Programu!");
+                    System.exit(0);
+                    break;
+                default:
+                    System.out.println("Opcja niezaimplementowana lub nieprawidłowy wybór.");
+            }
+        }
+    }
+    }
+
+
+
+
+

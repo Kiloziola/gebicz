@@ -1,0 +1,9 @@
+Zadanie 1
+Blok try/catch/finally służy do obsługi wyjątków: try zawiera ryzykowny kod, catch przechwytuje błędy a finally wykonuje się zawsze.
+jrst to dobre nażedzie aby spraedzić poprawne działanie kodu.
+Zadanie 2
+Dziedziczenie umożliwia tworzenie nowych klas na podstawie istniejących przejmując ich zmienne i metody.
+Ułatwia rozbudowę kodu ponieważ pozwala ponownie wykorzystać rzeczy kyóre już się ma aby niepisać tego samego.
+Zadanie 3
+Tablica ma stały rozmiar a ArrayList może dynamicznie się powiększać i zmniejszać i ma rzeczy typu .add które ułatwiają prace.
+ArrayList lepiej stosować gdy liczba elementów się zmienia a tablice gdy rozmiar jest z góry ustalony

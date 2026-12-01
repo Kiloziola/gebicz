@@ -1,0 +1,53 @@
+
+import java.util.Scanner;
+
+public class Main {
+    int[] tablica = new int[10];
+
+    public void wczytajDane() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Podaj 10 liczb całkowitych:");
+
+        for (int i = 0; i < tablica.length; i++) {
+            System.out.print("Podaj liczbę " + (i + 1) + ": ");
+            tablica[i] = scanner.nextInt();
+        }
+    }
+
+    public void sortujBabelkowo() {
+        for (int i = 0; i < tablica.length - 1; i++) {
+            for (int j = 0; j < tablica.length - 1 - i; j++) {
+
+                if (tablica[j] < tablica[j + 1]) {
+                    int temp = tablica[j];
+                    tablica[j] = tablica[j + 1];
+                    tablica[j + 1] = temp;
+                }
+
+            }
+        }
+    }
+
+    public void wyswietlTablice() {
+        for (int i = 0; i < tablica.length; i++) {
+            System.out.print(tablica[i] + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        Main program = new Main();
+
+        program.wczytajDane();
+
+        System.out.println("Tablica przed sortowaniem: ");
+        program.wyswietlTablice();
+
+        program.sortujBabelkowo();
+
+        System.out.println("Tablica po sortowaniu malejącym: ");
+        program.wyswietlTablice();
+    }
+}

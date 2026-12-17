@@ -1,4 +1,39 @@
 
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:id="@+id/liczby"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Podaj 10 liczb" />
+
+    <Button
+        android:id="@+id/sortuj"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sortuj" />
+
+    <Button
+        android:id="@+id/wyczysc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wyczyść" />
+
+    <TextView
+        android:id="@+id/wynik"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wynik" />
+
+</LinearLayout>
+
+
+
+
 package com.example.myapplication;
 
 import android.os.Bundle;

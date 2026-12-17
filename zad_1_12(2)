@@ -1,0 +1,140 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tytul"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sortowanie liczb" />
+
+    <TextView
+        android:id="@+id/komunikat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Podaj 10 liczb całkowitych" />
+
+    <EditText
+        android:id="@+id/poleLiczb"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textMultiLine"
+        android:hint="Wpisz 10 liczb" />
+
+    <Button
+        android:id="@+id/przyciskSortuj"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sortuj" />
+
+    <Button
+        android:id="@+id/przyciskWyczysc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Wyczyść" />
+
+    <TextView
+        android:id="@+id/wynik"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Wynik sortowania:" />
+
+    <TextView
+        android:id="@+id/blad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+
+
+
+package com.example.myapplication;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.EditText;
+import android.widget.Button;
+import android.widget.TextView;
+
+public class MainActivity extends Activity {
+
+    EditText poleLiczb;
+    Button przyciskSortuj, przyciskWyczysc;
+    TextView wynik, blad;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        poleLiczb = findViewById(R.id.poleLiczb);
+        przyciskSortuj = findViewById(R.id.przyciskSortuj);
+        przyciskWyczysc = findViewById(R.id.przyciskWyczysc);
+        wynik = findViewById(R.id.wynik);
+        blad = findViewById(R.id.blad);
+
+        przyciskSortuj.setOnClickListener(v -> {
+
+            String tekst = poleLiczb.getText().toString() + " ";
+
+            int[] liczby = new int[10];
+            int licznik = 0;
+            String liczba = "";
+
+            for (int i = 0; i < tekst.length(); i++) {
+
+                char znak = tekst.charAt(i);
+
+                if (znak != ' ' && znak != ',') {
+                    liczba = liczba + znak;
+                } else if (!liczba.equals("")) {
+
+                    if (licznik == 10) {
+                        blad.setText("podaj dokładnie 10 liczb");
+                        return;
+                    }
+
+                    liczby[licznik] = Integer.parseInt(liczba);
+                    licznik++;
+                    liczba = "";
+                }
+            }
+
+            if (licznik != 10) {
+                blad.setText("podaj dokładnie 10 liczb");
+                return;
+            }
+
+            for (int i = 0; i < 9; i++) {
+                for (int j = 0; j < 9 - i; j++) {
+
+                    if (liczby[j] < liczby[j + 1]) {
+
+                        int pomocnicza = liczby[j];
+                        liczby[j] = liczby[j + 1];
+                        liczby[j + 1] = pomocnicza;
+                    }
+                }
+            }
+
+            String tekstWyniku = "wynik sortowania: ";
+
+            for (int i = 0; i < 10; i++) {
+                tekstWyniku = tekstWyniku + liczby[i] + " ";
+            }
+
+            wynik.setText(tekstWyniku);
+            blad.setText("");
+        });
+
+        przyciskWyczysc.setOnClickListener(v -> {
+
+            poleLiczb.setText("");
+            wynik.setText("wynik sortowania:");
+            blad.setText("");
+        });
+    }
+}

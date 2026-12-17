@@ -1,0 +1,112 @@
+
+package com.example.myapplication;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText liczby;
+    Button sortuj, wyczysc;
+    TextView wynik;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        liczby = findViewById(R.id.liczby);
+        sortuj = findViewById(R.id.sortuj);
+        wyczysc = findViewById(R.id.wyczysc);
+        wynik = findViewById(R.id.wynik);
+
+        sortuj.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String tekst = liczby.getText().toString().trim();
+
+                if (tekst.isEmpty()) {
+                    wynik.setText("pole jest puste");
+                    return;
+                }
+
+                int[] tablica = new int[10];
+                String liczba = "";
+                int indeks = 0;
+
+                for (int i = 0; i <= tekst.length(); i++) {
+
+                    if (i == tekst.length() || tekst.charAt(i) == ' ' || tekst.charAt(i) == ',') {
+
+                        if (!liczba.isEmpty()) {
+
+                            for (int j = 0; j < liczba.length(); j++) {
+                                char znak = liczba.charAt(j);
+
+                                if (!Character.isDigit(znak) && !(znak == '-' && j == 0)) {
+                                    wynik.setText("niepoprawne dane");
+                                    return;
+                                }
+                            }
+
+                            if (indeks == 10) {
+                                wynik.setText("podano za dużo liczb");
+                                return;
+                            }
+
+                            if (liczba.equals("-")) {
+                                wynik.setText("niepoprawne dane");
+                                return;
+                            }
+
+                            tablica[indeks] = Integer.parseInt(liczba);
+                            indeks++;
+                            liczba = "";
+                        }
+
+                    } else {
+                        liczba += tekst.charAt(i);
+                    }
+                }
+
+                if (indeks != 10) {
+                    wynik.setText("podano za mało liczb");
+                    return;
+                }
+
+                for (int i = 0; i < 9; i++) {
+                    for (int j = 0; j < 9 - i; j++) {
+
+                        if (tablica[j] < tablica[j + 1]) {
+                            int pomocnicza = tablica[j];
+                            tablica[j] = tablica[j + 1];
+                            tablica[j + 1] = pomocnicza;
+                        }
+                    }
+                }
+
+                String rezultat = "";
+
+                for (int i = 0; i < 10; i++) {
+                    rezultat += tablica[i] + " ";
+                }
+
+                wynik.setText(rezultat);
+            }
+        });
+
+        wyczysc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                liczby.setText("");
+                wynik.setText("");
+            }
+        });
+    }
+}
